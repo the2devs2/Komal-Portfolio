@@ -1,0 +1,5 @@
+---
+const { project, decorative = false } = Astro.props;
+const a11y = decorative ? { 'aria-hidden': 'true' } : { role: 'img', 'aria-label': `${project.name} logo concept` };
+---
+<svg viewBox="0 0 200 200" fill="none" {...a11y} set:html={project.mark} />

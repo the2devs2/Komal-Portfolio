@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
+import { site, services, process as steps, faqs } from '../data/site.js';
+import { projects } from '../data/projects.js';
+
+const schema = [
+  { '@type': 'ProfilePage', '@id': `${site.url}/#profile`, url: site.url, name: site.title, mainEntity: { '@id': `${site.url}/#komal` } },
+  ...services.map((s) => ({ '@type': 'Service', name: s.name, description: s.text, provider: { '@id': `${site.url}/#komal` } })),
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const words = ['Logos', 'Identity', 'Monograms', 'Packaging', 'Wordmarks', 'Rebrands'];
+// data-pose = x, y (-1..1 of the screen), size, tilt, spin: where the 3D pencil is at each section.
+---
+<Base schema={schema}>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <section class="hero t-cream" data-pose="0,-0.84,0.34,-1.52,0">
+    <ul class="scatter" aria-hidden="true">
+      {projects.slice(0, 4).map((p, i) => (
+        <li class={`s${i}`} style={`--c:${p.bg};--f:${p.fg}`}><Mark project={p} decorative /></li>
+      ))}
+    </ul>
+    <div class="hero-copy">
+      <p class="eyebrow">Komal Motwani · Logo &amp; brand identity designer</p>
+      <h1>
+        <span class="line"><span>Logos with</span></span>
+        <span class="line"><span><em>a little</em> soul,</span></span>
+        <span class="line"><span>made to stick.</span></span>
+      </h1>
+      <div class="actions">
+        <a class="btn" href="#work" data-magnetic>See the work</a>
+        <a class="btn ghost" href="#contact" data-magnetic>Start a project</a>
+      </div>
+    </div>
+    <p class="hint" aria-hidden="true">Scroll ↓</p>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div>{[...words, ...words].map((w) => <span>{w} ✦</span>)}</div>
+  </div>
+
+  <section class="manifesto t-cream" data-pose="0.62,0,1,0.45,4">
+    <p data-words>I'm Komal, a logo designer. I turn a <em>story</em> into one simple <em>mark</em>, drawn on a grid and built to live everywhere, from a tiny favicon to a shop <em>front</em>.</p>
+    {projects.slice(3).map((p, i) => <span class={`drift d${i}`} style={`color:${p.bg === '#eae3d6' ? p.fg : p.bg}`} aria-hidden="true"><Mark project={p} decorative /></span>)}
+  </section>
+
+  <section id="work" class="work t-cream" data-pose="0.88,0.62,0.42,-0.8,8">
+    <p class="giant" aria-hidden="true">Selected work</p>
+    <header>
+      <p class="eyebrow">Selected concepts</p>
+      <h2>Explore <em>the marks</em></h2>
+      <p class="note">Self-initiated concept projects for invented brands.</p>
+    </header>
+    <ul class="track">
+      {projects.map((p) => (
+        <li>
+          <a class="card" href={`/work/${p.slug}/`} style={`--c:${p.bg};--f:${p.fg}`} data-tilt>
+            <span class="art"><Mark project={p} decorative /></span>
+            <span class="meta"><strong>{p.name}</strong><span>{p.category}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="services" class="section t-sun" data-pose="0.9,0.45,0.55,-0.55,11">
+    <h2 data-lines>What I can <em>design</em> for you</h2>
+    <ol class="services">
+      {services.map((s, i) => (
+        <li data-reveal><span class="num">0{i + 1}</span><h3>{s.name}</h3><p>{s.text}</p></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="process" aria-labelledby="process-title">
+    <h2 id="process-title" class="sr">How a logo project works</h2>
+    <ol class="panels">
+      {steps.map((s, i) => (
+        <li class={`p${i}`} data-index={i} data-pose={i % 2 ? '-0.58,-0.05,1.05,-0.4,' + (14 + i * 3) : '0.6,0,1.05,0.4,' + (14 + i * 3)}>
+          <span class="big" aria-hidden="true">0{i + 1}</span>
+          <div><h3>{s.step}</h3><p>{s.text}</p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="about" class="section about t-ink" data-pose="0.85,-0.55,0.45,1.1,27">
+    <div class="cube-wrap" aria-hidden="true">
+      <div class="cube">
+        {projects.map((p, i) => <div class={`face f${i}`} style={`--c:${p.bg};--f:${p.fg}`}><Mark project={p} decorative /></div>)}
+      </div>
+    </div>
+    <div>
+      <h2 data-lines>Hi, I'm <em>Komal.</em></h2>
+      <p data-reveal>I believe a good mark is simple enough to draw from memory and specific enough to belong to only one brand.</p>
+      <p data-reveal>Every project starts with your story, moves through sketching and grid work, and ends with an identity you can actually use.</p>
+    </div>
+  </section>
+
+  <section class="section t-cream" aria-labelledby="faq-title" data-pose="0.62,0,0.8,0.25,31">
+    <h2 id="faq-title" data-lines>Before you <em>ask</em></h2>
+    <div class="faq">
+      {faqs.map((f) => <details data-reveal><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+
+  <section id="contact" class="section contact t-flame" data-pose="0.72,0.15,0.9,-0.35,37.7">
+    <h2 data-lines>Let's make <em>your mark.</em></h2>
+    <p data-reveal><a class="mail" href={`mailto:${site.email}`}>{site.email}</a></p>
+    <form id="brief" data-email={site.email} data-reveal>
+      <label>Your name<input name="name" autocomplete="name" required /></label>
+      <label>Brand or business<input name="brand" autocomplete="organization" /></label>
+      <label class="wide">About the project<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit">Write the email</button>
+      <p class="note wide">This opens your email app with the message filled in.</p>
+    </form>
+  </section>
+</Base>
