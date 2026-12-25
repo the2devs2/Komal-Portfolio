@@ -10,6 +10,6 @@ Edit `src/data/site.js` (domain, email, socials, location, FAQs) and `src/data/p
 The six projects are invented concepts; replace them with real work. Regenerate `public/og.png` if the branding changes.
 
 ## Before launch
-- Register a domain and set `url` in `src/data/site.js`.
-- Deploy `dist/` to Netlify, Vercel or Cloudflare Pages.
+- On GitHub: Settings → Pages → Source → **GitHub Actions**. Every push to `main` then deploys.
+- A custom domain can be added on the same settings page.
 - Submit `/sitemap-index.xml` in Google Search Console.

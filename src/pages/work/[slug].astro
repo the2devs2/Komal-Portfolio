@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Mark from '../../components/Mark.astro';
 import { site } from '../../data/site.js';
+import { path } from '../../data/path.js';
 import { projects } from '../../data/projects.js';
 
 export function getStaticPaths() {
@@ -25,7 +26,7 @@ const schema = [
 <Base {title} {description} {schema} type="article">
   <article style={`--bg:${p.bg};--fg:${p.fg}`}>
     <header class="case-hero">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#work">Work</a> / <span aria-current="page">{p.name}</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={path('/')}>Home</a> / <a href={path('/#work')}>Work</a> / <span aria-current="page">{p.name}</span></nav>
       <p class="eyebrow">{p.category} · Concept project</p>
       <h1>{p.name}</h1>
       <p class="lead">{p.summary}</p>
@@ -41,6 +42,6 @@ const schema = [
       <div class="v2" data-reveal><Mark project={p} decorative /></div>
       <div class="v3" data-reveal><Mark project={p} decorative /><span>{p.name}</span></div>
     </div>
-    <p class="section next"><a href={`/work/${next.slug}/`}>Next: {next.name} →</a></p>
+    <p class="section next"><a href={path(`/work/${next.slug}/`)}>Next: {next.name} →</a></p>
   </article>
 </Base>

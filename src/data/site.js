@@ -1,6 +1,7 @@
 // Every personal detail lives here. Replace the values marked TODO before going live.
 export const site = {
-  url: 'https://www.komalmotwani.com', // TODO: the domain you actually register
+  // The deploy workflow sets SITE_URL. The fallback is for local builds.
+  url: (globalThis.process.env.SITE_URL || 'https://www.komalmotwani.com').replace(/\/$/, ''),
   name: 'Komal Motwani',
   role: 'Logo Designer',
   title: 'Komal Motwani | Logo Designer & Brand Identity Designer',

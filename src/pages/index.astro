@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
 import { site, services, process as steps, faqs } from '../data/site.js';
 import { projects } from '../data/projects.js';
+import { path } from '../data/path.js';
 
 const schema = [
   { '@type': 'ProfilePage', '@id': `${site.url}/#profile`, url: site.url, name: site.title, mainEntity: { '@id': `${site.url}/#komal` } },
@@ -55,7 +56,7 @@ const words = ['Logos', 'Identity', 'Monograms', 'Packaging', 'Wordmarks', 'Rebr
     <ul class="track">
       {projects.map((p) => (
         <li>
-          <a class="card" href={`/work/${p.slug}/`} style={`--c:${p.bg};--f:${p.fg}`} data-tilt>
+          <a class="card" href={path(`/work/${p.slug}/`)} style={`--c:${p.bg};--f:${p.fg}`} data-tilt>
             <span class="art"><Mark project={p} decorative /></span>
             <span class="meta"><strong>{p.name}</strong><span>{p.category}</span></span>
           </a>
